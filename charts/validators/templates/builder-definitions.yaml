@@ -1,0 +1,13 @@
+{{- if and .Values.enabled .Values.builderDefinitions }}
+# Lighthouse builder_definitions.yml (Gloas / ePBS). The prepare init container copies it into the validators directory.
+# Written as JSON, which is valid YAML: toYaml leaves a long 0x hex string such as auth_data unquoted.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ template "validators.fullname" . }}-builder-definitions
+  labels:
+    {{- include "validators.labels" . | nindent 4 }}
+data:
+  builder_definitions.yml: |
+    {{- toPrettyJson .Values.builderDefinitions | nindent 4 }}
+{{- end }}

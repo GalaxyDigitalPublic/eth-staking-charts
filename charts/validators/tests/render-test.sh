@@ -59,4 +59,55 @@ else
   echo "ok   nonroot: mismatched runAsUser fails the render"
 fi
 
+# builderDefinitions (Lighthouse, Gloas): off by default.
+check "default: no builder-definitions ConfigMap" "$TMP/default.yaml" \
+  "[.spec.template.spec.volumes[] | select(.name == \"builder-definitions\")] | length == 0"
+check "default: prepare does not copy builder_definitions.yml" "$TMP/default.yaml" \
+  "$init | select(.name == \"prepare\") | .command[2] | test(\"builder_definitions\") | not"
+check "default: no builder-definitions checksum annotation" "$TMP/default.yaml" \
+  "(.spec.template.metadata.annotations // {}) | has(\"checksum/builder-definitions\") | not"
+
+cat > "$TMP/bd.yaml" <<'EOF'
+builderDefinitions:
+  builders:
+    - enabled: true
+      url: "https://builder.example.com"
+      max_execution_payment: 1000000000
+      auth_data: "0x8b5602ce59fb113eec6a6d917909b45e10560e69a4caa384d9006ab4fa1616c4883f89b4c731fcc932fac1b3b8bf82d6"
+EOF
+helm template v "$CHART" -f "$TMP/base.yaml" -f "$TMP/bd.yaml" --set podAnnotations.foo=bar > "$TMP/bd-all.yaml"
+yq 'select(.kind == "StatefulSet")' "$TMP/bd-all.yaml" > "$TMP/bd.sts.yaml"
+yq 'select(.kind == "ConfigMap" and .metadata.name == "v-validators-builder-definitions") | .data["builder_definitions.yml"]' "$TMP/bd-all.yaml" > "$TMP/bd.file"
+check "builderDefinitions: the file equals the value" "$TMP/bd.file" \
+  "(. | sort_keys(..) | to_json(0)) == \"$(yq -o json -I0 '.builderDefinitions | sort_keys(..)' "$TMP/bd.yaml" | sed 's/"/\\"/g')\""
+if grep -q '"auth_data": "0x8b56' "$TMP/bd.file"; then echo "ok   builderDefinitions: auth_data stays a quoted string"; else echo "FAIL builderDefinitions: auth_data stays a quoted string"; fails=$((fails + 1)); fi
+check "builderDefinitions: prepare copies the file (root)" "$TMP/bd.sts.yaml" \
+  "$init | select(.name == \"prepare\") | .command[2] | test(\"cp /builder-definitions/builder_definitions.yml /data/lighthouse/validators/builder_definitions.yml;\")"
+check "builderDefinitions: prepare mounts it read-only" "$TMP/bd.sts.yaml" \
+  "$init | select(.name == \"prepare\") | .volumeMounts | any_c(.name == \"builder-definitions\" and .mountPath == \"/builder-definitions\" and .readOnly == true)"
+check "builderDefinitions: volume from the ConfigMap" "$TMP/bd.sts.yaml" \
+  ".spec.template.spec.volumes[] | select(.name == \"builder-definitions\") | .configMap.name == \"v-validators-builder-definitions\""
+check "builderDefinitions: checksum annotation next to podAnnotations" "$TMP/bd.sts.yaml" \
+  ".spec.template.metadata.annotations | ((.foo == \"bar\") and (.\"checksum/builder-definitions\" | length == 64))"
+sts -f "$TMP/bd.yaml" --set initContainersNonRoot.enabled=true > "$TMP/bd-nonroot.yaml"
+check "builderDefinitions: prepare copies the file (nonroot)" "$TMP/bd-nonroot.yaml" \
+  "$init | select(.name == \"prepare\") | .command[2] | test(\"\\ncp /builder-definitions/builder_definitions.yml /data/lighthouse/validators/builder_definitions.yml\\n\")"
+a=$(yq '.spec.template.metadata.annotations."checksum/builder-definitions"' "$TMP/bd.sts.yaml")
+b=$(sts -f "$TMP/bd.yaml" --set builderDefinitions.min_bid=5 | yq '.spec.template.metadata.annotations."checksum/builder-definitions"')
+if [ "$a" != "$b" ]; then echo "ok   builderDefinitions: a change changes the checksum"; else echo "FAIL builderDefinitions: a change changes the checksum"; fails=$((fails + 1)); fi
+expect_fail() { # expect_fail <description> <text the error must contain> <helm template args...>
+  local d=$1 want=$2 out; shift 2
+  if out=$(helm template v "$CHART" -f "$TMP/base.yaml" "$@" 2>&1); then
+    echo "FAIL $d: renders"; fails=$((fails + 1))
+  elif grep -q "$want" <<< "$out"; then
+    echo "ok   $d"
+  else
+    echo "FAIL $d: wrong error: $(head -1 <<< "$out")"; fails=$((fails + 1))
+  fi
+}
+printf 'builderDefinitions:\n  builders:\n    - enabled: true\n      url: "https://b.example.com"\n' > "$TMP/bd-bad.yaml"
+expect_fail "builderDefinitions: another client type fails the render" "for Lighthouse only" -f "$TMP/bd.yaml" --set type=teku
+expect_fail "builderDefinitions: a builder without max_execution_payment fails the render" \
+  "needs enabled, url and max_execution_payment" -f "$TMP/bd-bad.yaml"
+
 [ "$fails" -eq 0 ] && echo "all render tests passed" || { echo "$fails render test(s) failed"; exit 1; }

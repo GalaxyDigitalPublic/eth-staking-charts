@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.8.0] - 2026.12
+### Added
+- `builderDefinitions` (Lighthouse only): the content of the validator client's `builder_definitions.yml`, which configures ePBS builders from the Gloas fork. Rendered into a ConfigMap as JSON (valid YAML, so `0x` hex strings stay quoted) and copied into `/data/lighthouse/validators/` by `prepare` on every start (a copy, because the validator client rewrites the file); a `checksum/builder-definitions` pod annotation restarts the pods when it changes. The render fails for another client type, or for a builder without `enabled`, `url` or `max_execution_payment`. Default empty: default render unchanged. (BCE-14105)
+
 ## [6.7.0] - 2026.11
 ### Added
 - `initContainersNonRoot.enabled`: `get-configs` and `prepare` run as the validator's uid (runAsNonRoot, no privilege escalation, read-only root filesystem, all capabilities dropped, seccomp RuntimeDefault) instead of root; `prepare` no longer chowns `/data` and `get-configs` gets an in-memory `/tmp`. The render fails if its runAsUser differs from `securityContext.runAsUser`. Default off: default render unchanged. (BCE-13774)
