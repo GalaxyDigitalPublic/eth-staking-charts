@@ -3,13 +3,13 @@ entries:
   besu:
   - apiVersion: v2
     appVersion: 24.8.0
-    created: "2026-11-19T01:04:59.46846181Z"
+    created: "2026-12-14T14:30:37.372062039Z"
     dependencies:
     - name: common
       repository: https://charts.staking.galaxy.com/
       version: 1.x.x
     description: An enterprise-grade Java-based, Apache 2.0 licensed Ethereum client.
-    digest: d86e49e247dac701711ccee3a42fec2baba6edfa4e480e4a9470f7398ca8c942
+    digest: af2ad97255cccc48dcf410e9697cc1a99ca04904481a2b849caf6fd9a7b96772
     home: https://galaxy.com/staking
     icon: https://raw.githubusercontent.com/ethereum/ethereum-org/master/public/images/logos/ETHEREUM-ICON_Black.png
     keywords:
@@ -188,10 +188,10 @@ entries:
   common:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-11-19T01:04:59.468682601Z"
+    created: "2026-12-14T14:30:37.372252347Z"
     description: A Library Helm Chart for grouping common logic between stakewise
       charts. This chart is not deployable by itself.
-    digest: 2f0b22d13a2cabdc41e215f7d2e3bc0abccf880375676734ed23b138ddfd2c64
+    digest: 96ed4ecc4ff049f437586557edbeae9091687ed7d38ea28f8203e7c7c1c64356
     name: common
     type: library
     urls:
@@ -200,13 +200,13 @@ entries:
   erigon:
   - apiVersion: v2
     appVersion: v2.60.4
-    created: "2026-11-19T01:04:59.469591613Z"
+    created: "2026-12-14T14:30:37.373198088Z"
     dependencies:
     - name: common
       repository: https://charts.staking.galaxy.com/
       version: 1.x.x
     description: Ethereum implementation on the efficiency frontier
-    digest: f37ea83451ba4193243391742f104c4910abf7262d9afe2b1393183db1d95519
+    digest: e768dca56ae677f07e534bba87898f7bfe1534b3e85a7dfec8a07cc6f847d36b
     icon: https://raw.githubusercontent.com/ethereum/ethereum-org/master/public/images/logos/ETHEREUM-ICON_Black.png
     keywords:
     - ethereum
@@ -333,12 +333,12 @@ entries:
   eth-rpc-node:
   - apiVersion: v2
     appVersion: 0.2.4
-    created: "2026-11-19T01:04:59.470818482Z"
+    created: "2026-12-14T14:30:37.374468479Z"
     description: An Ethereum execution + consensus client pair serving RPC to validator
       infrastructure. One release per pair, per node. Client differences are held
       as data rather than template logic, so the node's identity is stated once and
       every client flag is derived from it.
-    digest: d782a8b80a0a65eb1f89fb91fb0b3e89c52f269e485faa80ffd26e8e84e7c547
+    digest: 342e0422af6f639e0fc147f503e2b0b139e4d4ee076138b64e5a1fbf0492cd31
     keywords:
     - ethereum
     - execution
@@ -460,13 +460,13 @@ entries:
   geth:
   - apiVersion: v2
     appVersion: v1.14.7
-    created: "2026-11-19T01:04:59.472362486Z"
+    created: "2026-12-14T14:30:37.375373553Z"
     dependencies:
     - name: common
       repository: https://charts.staking.galaxy.com/
       version: 1.x.x
     description: Official Golang implementation of the Ethereum v1 protocol.
-    digest: ca911ebb46e77d34be2c3407925687504d4d9cf06f82efe85a277b2eb62b130c
+    digest: 6bce3017430eed3a9050e74fa8c643188708c402d18c8d460473f4b793d6eed7
     home: https://www.ethereum.org/
     icon: https://raw.githubusercontent.com/ethereum/ethereum-org/master/public/images/logos/ETHEREUM-ICON_Black.png
     keywords:
@@ -605,13 +605,13 @@ entries:
   lighthouse:
   - apiVersion: v2
     appVersion: v5.3.0
-    created: "2026-11-19T01:04:59.473702144Z"
+    created: "2026-12-14T14:30:37.37626455Z"
     dependencies:
     - name: common
       repository: https://charts.staking.galaxy.com/
       version: 1.x.x
     description: Rust Ethereum Client.
-    digest: 15cde975f15a969a485f8bba3326b9d784c2f67ca7f143a6943b7c681f58894a
+    digest: 227fe8e035197f4665684c508f9a0eaafd866f2cb44ebd8d94684622f52cba79
     home: https://www.ethereum.org/
     icon: https://raw.githubusercontent.com/ethereum/ethereum-org/master/public/images/logos/ETHEREUM-ICON_Black.png
     keywords:
@@ -774,14 +774,14 @@ entries:
   mev-boost:
   - apiVersion: v2
     appVersion: v1.7.1
-    created: "2026-11-19T01:04:59.47423997Z"
+    created: "2026-12-14T14:30:37.377546183Z"
     dependencies:
     - name: common
       repository: https://charts.staking.galaxy.com/
       version: 1.x.x
     description: mev-boost allows proof-of-stake Ethereum consensus clients to outsource
       block construction
-    digest: 5bb491b9a1014af9637ece5ddbfc6965bd6f8c9d8b0b9ecdc9dc62e608802030
+    digest: 0feb43e703301baa006dbca93798e29f6e139a184308e7fc6e0c845433421f00
     home: https://boost.flashbots.net/
     keywords:
     - ethereum
@@ -835,13 +835,13 @@ entries:
   nethermind:
   - apiVersion: v2
     appVersion: v1.28.0
-    created: "2026-11-19T01:04:59.475284666Z"
+    created: "2026-12-14T14:30:37.379323459Z"
     dependencies:
     - name: common
       repository: https://charts.staking.galaxy.com/
       version: 1.x.x
     description: .NET Core Ethereum client
-    digest: 04b8c17daedf852d50cbf77845c884dbdb23225713ecb10a7f110f7d9cd52435
+    digest: 83d135211ccfe1fc4b54caa91ae9656f540269672b970e915c33ac9cc93a0594
     home: https://nethermind.io/
     icon: https://raw.githubusercontent.com/ethereum/ethereum-org/master/public/images/logos/ETHEREUM-ICON_Black.png
     keywords:
@@ -997,13 +997,13 @@ entries:
   nimbus:
   - apiVersion: v2
     appVersion: v24.7.0
-    created: "2026-11-19T01:04:59.476204665Z"
+    created: "2026-12-14T14:30:37.380306049Z"
     dependencies:
     - name: common
       repository: https://charts.staking.galaxy.com/
       version: 1.x.x
     description: Nim implementation of the Ethereum Beacon Chain
-    digest: 6681ce32ada1ca10f94480b666e7562e7bc20036d79d17d9bcc7712494b42ae8
+    digest: 03a9cbab3fe86443e770cd783ed10ce56427d42972862e2101e618007ee94787
     home: https://www.ethereum.org/
     icon: https://raw.githubusercontent.com/ethereum/ethereum-org/master/public/images/logos/ETHEREUM-ICON_Black.png
     keywords:
@@ -1142,13 +1142,13 @@ entries:
   prysm:
   - apiVersion: v2
     appVersion: v5.0.4
-    created: "2026-11-19T01:04:59.47714912Z"
+    created: "2026-12-14T14:30:37.381469569Z"
     dependencies:
     - name: common
       repository: https://charts.staking.galaxy.com/
       version: 1.x.x
     description: Go implementation of Ethereum proof of stake.
-    digest: a976600978310977103042d1fffa7f197bbf53ae8496616c63d610d3127dd94f
+    digest: 3307de8ec2c3f47f5dee7ce18e0dbf7b9f5a2d82b346430eaae6f72069a143a8
     home: https://www.ethereum.org/
     icon: https://raw.githubusercontent.com/ethereum/ethereum-org/master/public/images/logos/ETHEREUM-ICON_Black.png
     keywords:
@@ -1287,13 +1287,13 @@ entries:
   teku:
   - apiVersion: v2
     appVersion: 24.8.0
-    created: "2026-11-19T01:04:59.478080456Z"
+    created: "2026-12-14T14:30:37.382448732Z"
     dependencies:
     - name: common
       repository: https://charts.staking.galaxy.com/
       version: 1.x.x
     description: Teku is an open-source Ethereum client written in Java.
-    digest: d1066912bb63e0c329aa604d5e014c302d0beffec1932f46879e658366b729d0
+    digest: 2d4664b89330eddc28229c30e5e5d1df45bd8da863af140d2b868947e45e8411
     home: https://galaxy.com/staking
     icon: https://raw.githubusercontent.com/ethereum/ethereum-org/master/public/images/logos/ETHEREUM-ICON_Black.png
     keywords:
@@ -1447,6 +1447,23 @@ entries:
     - https://charts.staking.galaxy.com/teku-2.5.2.tgz
     version: 2.5.2
   validators:
+  - apiVersion: v2
+    appVersion: v6.1.0
+    created: "2026-12-14T14:30:37.383426874Z"
+    description: A Helm chart for installing validators with the web3signer.
+    digest: 6bc06e28e7faa4684d5005da62011536faff841d12f061d38a9b80698b531b1a
+    home: https://galaxy.com/staking
+    keywords:
+    - ethereum
+    - blockchain
+    - lighthouse
+    - prysm
+    - teku
+    name: validators
+    type: application
+    urls:
+    - https://GalaxyDigitalPublic.github.io/eth-staking-charts/validators-6.8.0.tgz
+    version: 6.8.0
   - apiVersion: v2
     appVersion: v6.1.0
     created: "2026-11-19T01:04:59.479218552Z"
@@ -1995,14 +2012,14 @@ entries:
   web3signer:
   - apiVersion: v2
     appVersion: latest
-    created: "2026-11-19T01:04:59.48113258Z"
+    created: "2026-12-14T14:30:37.384649926Z"
     dependencies:
     - name: common
       repository: https://charts.staking.galaxy.com/
       version: 1.x.x
     description: A Helm chart for installing and configuring large scale ETH staking
       infrastructure on top of the Kubernetes
-    digest: c3d51f3b2079e43fcd57194d77a0e8e4179604fa3fcf44edf550e64bb0f0f4e1
+    digest: 68623ca521c7f1b419dd88210dac556083245e49e4f10bb527d85be780fd3968
     home: https://docs.web3signer.consensys.io/
     keywords:
     - ethereum
@@ -2417,4 +2434,4 @@ entries:
     urls:
     - https://charts.staking.galaxy.com/web3signer-4.1.3.tgz
     version: 4.1.3
-generated: "2026-11-19T01:04:59.467373058Z"
+generated: "2026-12-14T14:30:37.370738507Z"
