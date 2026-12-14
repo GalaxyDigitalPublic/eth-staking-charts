@@ -228,6 +228,25 @@ builder:
     teku:
       - "--validators-builder-registration-default-enabled"
       - "--validators-proposer-blinded-blocks-enabled"
+
+## Lighthouse only, from the Gloas (ePBS) fork: the content of the validator client's
+## builder_definitions.yml, which lists the builders it asks for execution-payload bids.
+## The chart renders it into a ConfigMap, and the prepare init container copies it to
+## /data/lighthouse/validators/builder_definitions.yml on every start. It's a copy, not a
+## read-only mount, because the validator client rewrites the file. A change restarts the pods.
+## The file is written as JSON (valid YAML), so 0x hex strings stay quoted.
+## Each builder needs enabled, url and max_execution_payment (gwei); auth_data defaults to the
+## url's hostname. Format: https://github.com/sigp/lighthouse/blob/v8.4.0-rc.2/book/src/gloas_builder_config.md
+## Empty (the default): no ConfigMap and no copy, so the render is unchanged.
+## Example:
+## builderDefinitions:
+##   builders:
+##     - enabled: true
+##       url: "https://builder.example.com"
+##       max_execution_payment: 1000000000   # gwei, 1 ETH
+##       auth_data: "0x..."                  # optional
+builderDefinitions: {}
+
 keyManagerApi:
   # Whether to enable the keymanager Api
   enabled: false

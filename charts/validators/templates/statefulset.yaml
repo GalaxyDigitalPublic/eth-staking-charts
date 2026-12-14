@@ -25,7 +25,11 @@ spec:
     metadata:
       labels:
         {{- include "validators.selectorLabels" $root | nindent 8 }}
-      {{- with $root.Values.podAnnotations }}
+      {{- $podAnnotations := $root.Values.podAnnotations | default dict }}
+      {{- if $root.Values.builderDefinitions }}
+      {{- $podAnnotations = merge (dict "checksum/builder-definitions" (toYaml $root.Values.builderDefinitions | sha256sum)) $podAnnotations }}
+      {{- end }}
+      {{- with $podAnnotations }}
       annotations:
         {{- toYaml . | nindent 8 }}
       {{- end }}
@@ -175,6 +179,9 @@ spec:
               ls -lha /data
               mkdir -p /data/lighthouse/validators
               cp /data/validator_definitions.yml /data/lighthouse/validators/validator_definitions.yml
+              {{- if $root.Values.builderDefinitions }}
+              cp /builder-definitions/builder_definitions.yml /data/lighthouse/validators/builder_definitions.yml
+              {{- end }}
               cat /data/signer_keys.yml > /data/config
           {{- else }}
           securityContext:
@@ -186,6 +193,9 @@ spec:
               ls -lha /data;
               mkdir -p /data/lighthouse/validators;
               cp /data/validator_definitions.yml /data/lighthouse/validators/validator_definitions.yml;
+              {{- if $root.Values.builderDefinitions }}
+              cp /builder-definitions/builder_definitions.yml /data/lighthouse/validators/builder_definitions.yml;
+              {{- end }}
               cat /data/signer_keys.yml > /data/config;
               cat /data/config;
               cat /data/proposerConfig.json;
@@ -194,6 +204,11 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /data
+            {{- if $root.Values.builderDefinitions }}
+            - name: builder-definitions
+              mountPath: /builder-definitions
+              readOnly: true
+            {{- end }}
       containers:
         - name: validator
           image: "{{ (pluck $root.Values.type $root.Values.image | first ).registry }}/{{ (pluck $root.Values.type $root.Values.image | first ).repository }}:{{ (pluck $root.Values.type $root.Values.image | first ).tag }}"
@@ -303,6 +318,11 @@ spec:
       volumes:
         - name: data
           emptyDir: {}
+        {{- if $root.Values.builderDefinitions }}
+        - name: builder-definitions
+          configMap:
+            name: {{ template "validators.fullname" $root }}-builder-definitions
+        {{- end }}
         {{- if $root.Values.initContainersNonRoot.enabled }}
         - name: get-configs-tmp
           emptyDir:

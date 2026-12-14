@@ -6,6 +6,17 @@
 {{- fail ".Values.suggestedFeeRecipient is empty" }}
 {{- end }}
 
+{{- if .Values.builderDefinitions }}
+{{- if ne .Values.type "lighthouse" }}
+{{- fail "builderDefinitions is for Lighthouse only (type: lighthouse)" }}
+{{- end }}
+{{- range $i, $b := (.Values.builderDefinitions.builders | default list) }}
+{{- if not (and (hasKey $b "enabled") (hasKey $b "url") (hasKey $b "max_execution_payment")) }}
+{{- fail (printf "builderDefinitions.builders[%d] needs enabled, url and max_execution_payment" $i) }}
+{{- end }}
+{{- end }}
+{{- end }}
+
 {{- if .Values.initContainersNonRoot.enabled }}
 {{- $init := .Values.initContainersNonRoot.securityContext | default dict }}
 {{- if ne (toString $init.runAsUser) (toString .Values.securityContext.runAsUser) }}
