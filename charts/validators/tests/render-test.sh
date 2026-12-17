@@ -110,4 +110,24 @@ expect_fail "builderDefinitions: another client type fails the render" "for Ligh
 expect_fail "builderDefinitions: a builder without max_execution_payment fails the render" \
   "needs enabled, url and max_execution_payment" -f "$TMP/bd-bad.yaml"
 
+# syncKeys.enabled=false (BCE-14633): no sync-keys init container; the VC starts with an empty key list and
+# staking-agent loads its keys through the Keymanager API.
+for mode in root nonroot; do
+  extra=(); [ "$mode" = nonroot ] && extra=(--set initContainersNonRoot.enabled=true)
+  sts --set syncKeys.enabled=false --set keyManagerApi.enabled=true "${extra[@]}" > "$TMP/nosync-$mode.yaml"
+  check "syncKeys off ($mode): no get-configs" "$TMP/nosync-$mode.yaml" \
+    "[$init | select(.name == \"get-configs\")] | length == 0"
+  check "syncKeys off ($mode): prepare writes an empty validator_definitions.yml" "$TMP/nosync-$mode.yaml" \
+    "$init | select(.name == \"prepare\") | .command[2] | test(\"echo '\\[\\]' > /data/lighthouse/validators/validator_definitions.yml\")"
+  check "syncKeys off ($mode): prepare does not copy a key list" "$TMP/nosync-$mode.yaml" \
+    "$init | select(.name == \"prepare\") | .command[2] | test(\"cp /data/validator_definitions.yml\") | not"
+done
+check "syncKeys on (default): get-configs present" "$TMP/default.yaml" \
+  "[$init | select(.name == \"get-configs\")] | length == 1"
+expect_fail "syncKeys off needs the keymanager API" "needs keyManagerApi.enabled" --set syncKeys.enabled=false
+expect_fail "syncKeys off is Lighthouse only for now" "Lighthouse only" \
+  --set syncKeys.enabled=false --set keyManagerApi.enabled=true --set type=teku
+expect_fail "syncKeys off without web3signer TLS" "web3signerTls" \
+  --set syncKeys.enabled=false --set keyManagerApi.enabled=true --set web3signerTls.enabled=true
+
 [ "$fails" -eq 0 ] && echo "all render tests passed" || { echo "$fails render test(s) failed"; exit 1; }

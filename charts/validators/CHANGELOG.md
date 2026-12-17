@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.9.0] - 2026.12
+### Added
+- `syncKeys.enabled` (default `true`): `false` drops the `get-configs` (sync-keys) init container; `prepare` writes an empty `validator_definitions.yml` and the validator client starts with no keys, which staking-agent then loads through the Keymanager API (`VC_KEY_RECONCILE`), so keys can also move between pods while they run. Lighthouse only for now; the render fails without `keyManagerApi.enabled` or with `web3signerTls.enabled`. Default render unchanged. (BCE-14633)
+
 ## [6.8.0] - 2026.12
 ### Added
 - `builderDefinitions` (Lighthouse only): the content of the validator client's `builder_definitions.yml`, which configures ePBS builders from the Gloas fork. Rendered into a ConfigMap as JSON (valid YAML, so `0x` hex strings stay quoted) and copied into `/data/lighthouse/validators/` by `prepare` on every start (a copy, because the validator client rewrites the file); a `checksum/builder-definitions` pod annotation restarts the pods when it changes. The render fails for another client type, or for a builder without `enabled`, `url` or `max_execution_payment`. Default empty: default render unchanged. (BCE-14105)

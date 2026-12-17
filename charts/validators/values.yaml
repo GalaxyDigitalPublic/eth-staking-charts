@@ -57,6 +57,13 @@ initImageBusybox:
 
 ## CLI image is used to fetch public keys.
 ##
+## sync-keys init container (`get-configs`): loads the pod's keys from the keys table (`dbKeystoreUrl`) at start.
+## false (BCE-14633): no init container; the validator client starts with no keys and staking-agent loads them
+## through the Keymanager API (VC_KEY_RECONCILE), so keys can also move between pods while they run.
+## Lighthouse only for now, needs keyManagerApi.enabled and no web3signerTls.
+syncKeys:
+  enabled: true
+
 cliImage:
   registry: "ghcr.io"
   repository: "galaxydigitalpublic/sync-keys"
