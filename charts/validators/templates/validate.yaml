@@ -1,3 +1,15 @@
+{{- if not .Values.syncKeys.enabled }}
+{{- if not .Values.keyManagerApi.enabled }}
+{{- fail "syncKeys.enabled=false needs keyManagerApi.enabled: staking-agent loads the keys through it" }}
+{{- end }}
+{{- if ne .Values.type "lighthouse" }}
+{{- fail "syncKeys.enabled=false is Lighthouse only for now (type: lighthouse)" }}
+{{- end }}
+{{- if .Values.web3signerTls.enabled }}
+{{- fail "syncKeys.enabled=false does not support web3signerTls yet (the TLS settings live in the sync-keys file)" }}
+{{- end }}
+{{- end }}
+
 {{- if and (not .Values.beaconChainRpcEndpoints) (not .Values.beaconChainRpcEndpointsRandomized) }}
 {{- fail ".Values.beaconChainRpcEndpoints is empty" }}
 {{- end }}
